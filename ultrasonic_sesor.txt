@@ -1,0 +1,25 @@
+Using HC-SR04
+1. Initiate measurement: Microcontroller sends a short, 10-microsecond high pulse to the sensor's TRIG pin to start a measurement.
+2. Wait for echo: The sensor then sends out an 8-cycle ultrasonic burst and raises its ECHO pin high. When ECHO is raised, the ECHO pin will be pulled low by
+the sensor. Microcontroller should wait for it.
+3. Capture pulse duration: The micro-controller captures and stores its counter value when the ECHO pin's signal goes from low to high (rising edge). It should
+also captures and stores the counter value again when the signal goes from high to low (falling edge).
+4. Calculate distance: The difference between these two captured counter values gives you the exact time elapsed (the pulse duration), which you can then use
+to calculate the distance.
+Programming Steps:
+
+1. Configure Timer Peripheral:
+Select a timer (e.g., TIM2, TIM3, etc.).
+Set the clock source for the timer (internal clock).
+Choose one of its channels to operate in "Input Capture Direct Mode" and configure it to capture on both the rising and falling edges.
+Enable the corresponding timer global interrupt in the NVIC settings.
+
+2. Configure GPIO Pins:
+Set the TRIG pin as a digital output pin.
+Set the ECHO pin as a timer input capture pin, ensuring the correct channel is selected.
+3. Write the Application Code:
+In the main, send a 10us high pulse to the TRIG pin to start the measurement.
+In the timer's interrupt service routine (ISR), handle the capture events.
+On the rising edge, record the timer's counter value (e.g., TIMx->CCR1).
+On the falling edge, record the new timer value and calculate the difference to find the pulse duration.
+After calculating the distance, you can reset the timer for the next measurement.
